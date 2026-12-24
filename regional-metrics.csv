@@ -1,0 +1,2 @@
+method,images,country_accuracy,mean_km,median_km,geoscore
+model,5000,0.5248,2940.9441955901707,680.7756489018052,2647.85288270467

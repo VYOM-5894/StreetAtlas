@@ -2,11 +2,20 @@
 
 Estimate the region shown in a street photograph from visual clues, even when GPS tags are missing. StreetAtlas runs on a CPU and includes a trained geographic classifier and its evaluation report.
 
-![StreetAtlas photo uploader and validation dashboard](StreetAtlas.png)
+![StreetAtlas photo uploader and validation dashboard](Regional.png)
 
 ## What the results mean
 
-On the bundled [5,000-image evaluation](metrics.csv), the model predicted the correct country **37.84%** of the time. Median distance error was **1,413 km** and mean error was **3,697 km**. These are results from the saved run. Performance on other cameras, scenes and regions may differ.
+The default **Regional MLP** uses a larger classifier already trained in the StreetAtlas V2 experiments. Select **Original linear** in the dashboard to compare the earlier release.
+
+| Model | Cells | Country accuracy | Median error | Mean error | GeoScore |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Original linear](metrics.csv) | 200 | 37.84% | 1,413 km | 3,697 km | 2,032 |
+| [Regional MLP](regional-metrics.csv) | 1,000 | **52.48%** | **681 km** | **2,941 km** | **2,648** |
+
+Both saved evaluations use the same 5,000 image IDs and ground truth. The newer model got 732 more countries right and reduced median error by 51.8%. The comparison covers the complete models, including differences in training data and cell count.
+
+For a packaging check, both classifiers were run again on 512 cached test embeddings. All country predictions matched their saved results. The largest coordinate discrepancy was under 10 metres. This subset is part of the original test set, not an independent evaluation.
 
 ## Install and run
 
@@ -49,11 +58,11 @@ Open [localhost:8501](http://localhost:8501) or the URL printed by Streamlit. St
 3. Review the country code, approximate coordinates and leading cell score. Enable the map only if requests to external tile providers are acceptable.
 4. Expand **Most frequent country errors** to inspect common mistakes.
 
-If the model fails to load, check access to Hugging Face and available disk space. If best.npz is missing, restore it from this repository and launch from the project root. For a busy port append `--server.port 8502` to the launch command.
+If the model fails to load, check access to Hugging Face and available disk space. If regional.npz or best.npz is missing, restore it from this repository and launch from the project root. For a busy port append `--server.port 8502` to the launch command.
 
 ## How it works
 
-Pillow corrects photo orientation. CLIP converts RGB pixels to a normalized 512-dimensional vector. A linear classifier scores geographic cells. StreetAtlas combines centers from the top five cells within 500 km of the leader. The country comes from the leading cell’s majority label. Its score is not a calibrated probability that the coordinates are correct.
+Pillow corrects photo orientation. CLIP converts RGB pixels to a normalized 512-dimensional vector. The default neural network uses two hidden layers of 1,024 and 512 units to score 1,000 geographic cells. The original linear classifier remains available. StreetAtlas combines centers from the top five cells within 500 km of the leader. The country comes from the leading cell’s majority label. Its score is not a calibrated probability that the coordinates are correct.
 
 ## Forensic department applications
 
@@ -65,6 +74,6 @@ Preserve originals, analyze authorized copies and record the model version, inpu
 
 ## Training and experimental code
 
-See [the CPU training guide](START.md) for OSV-5M data preparation, training and evaluation. The bundled classifier is separate from new runs. Data credit goes to Astruc et al., [OpenStreetView-5M](https://huggingface.co/datasets/osv5m/osv5m), CC BY-SA 4.0.
+See [the CPU training guide](START.md) for OSV-5M data preparation, training and evaluation. The training guide builds new linear models. The MLP is provided for inference with its saved weights and does not require a FAISS index. Data credit goes to Astruc et al., [OpenStreetView-5M](https://huggingface.co/datasets/osv5m/osv5m), CC BY-SA 4.0.
 
-[V6-source.zip](V6-source.zip) preserves the experimental comparison and terrain code separately. It requires the matching V2 locations.faiss index, geo.npz, linear.pt, mlp.pt, GeoCLIP environment and additional dependencies. These assets are outside the quick start. The metrics above apply only to the bundled CPU model.
+[V6-source.zip](V6-source.zip) preserves the experimental comparison and terrain code separately. It requires the matching V2 locations.faiss index, geo.npz, linear.pt, mlp.pt, GeoCLIP environment and additional dependencies. These assets are outside the quick start. The benchmark above excludes V6.
