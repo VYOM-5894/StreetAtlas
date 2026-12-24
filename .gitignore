@@ -1,0 +1,17 @@
+.venv/
+.geoclip/
+__pycache__/
+*.sqlite*
+*.jpg
+*.webp
+*.jpeg
+.env*
+cache/
+.cache/
+images/
+train.csv
+test.csv
+practice/
+runs/
+advanced/
+*.faiss
