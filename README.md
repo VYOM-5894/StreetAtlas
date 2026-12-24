@@ -1,6 +1,20 @@
 # StreetAtlas
 
-Estimate the region shown in a street photograph from visual clues, even when GPS tags are missing. StreetAtlas runs on a CPU and includes a trained geographic classifier and its evaluation report.
+Estimate where a street photograph was taken using visual features. Both applications run locally on CPU.
+
+## V6 · GeoCLIP and regional comparison
+
+**[Install and run V6](V6.md)** · [Open the source](app6.py)
+
+GeoCLIP proposes 100 candidate locations. StreetAtlas combines them with two regional classifiers. Optional checks include StreetCLIP country prompts, EasyOCR sign reading, DINOv2 landmarks, SegFormer terrain analysis and OpenCV reference matching.
+
+![StreetAtlas V6 location workspace](V6.png)
+
+The public V6 application works without the original FAISS index. The [V6 guide](V6.md) covers both retrieval modes, optional downloads, local benchmarking and privacy settings.
+
+## Lightweight classifier dashboard
+
+Use the instructions below for the smaller single-environment app. Its benchmark measures the regional classifiers only. V6 has not been evaluated on the full 5,000-image comparison.
 
 ![StreetAtlas photo uploader and validation dashboard](Regional.png)
 
@@ -76,4 +90,4 @@ Preserve originals, analyze authorized copies and record the model version, inpu
 
 See [the CPU training guide](START.md) for OSV-5M data preparation, training and evaluation. The training guide builds new linear models. The MLP is provided for inference with its saved weights and does not require a FAISS index. Data credit goes to Astruc et al., [OpenStreetView-5M](https://huggingface.co/datasets/osv5m/osv5m), CC BY-SA 4.0.
 
-[V6-source.zip](V6-source.zip) preserves the experimental comparison and terrain code separately. It requires the matching V2 locations.faiss index, geo.npz, linear.pt, mlp.pt, GeoCLIP environment and additional dependencies. These assets are outside the quick start. The benchmark above excludes V6.
+[V6-source.zip](V6-source.zip) is the historical source snapshot. Use [app6.py](app6.py) and the [V6 guide](V6.md) for the current implementation.

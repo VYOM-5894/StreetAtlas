@@ -15,3 +15,14 @@ practice/
 runs/
 advanced/
 *.faiss
+gallery6/
+terrain6/
+references/
+Street100/
+Street100.zip
+evaluation6_*/
+geo.npz
+*.png
+!StreetAtlas.png
+!Regional.png
+!V6.png

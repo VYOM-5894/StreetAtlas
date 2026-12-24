@@ -1,0 +1,5 @@
+-r requirements.txt
+geonamescache>=3,<4
+plotly>=6,<7
+opencv-python-headless==4.11.0.86
+requests>=2.32,<3

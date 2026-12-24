@@ -1,6 +1,6 @@
 """All geographic functions operate on batches of rows."""
 import numpy as np
-from sklearn.cluster import MiniBatchKMeans
+
 
 
 def globe(points):
@@ -20,6 +20,7 @@ def distance(a, b):
 
 
 def make_cells(points, count):
+    from sklearn.cluster import MiniBatchKMeans
     km = MiniBatchKMeans(count, batch_size=10000, random_state=0, n_init=3)
     labels = km.fit_predict(globe(points))
     centers = km.cluster_centers_
